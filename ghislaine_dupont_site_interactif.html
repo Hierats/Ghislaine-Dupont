@@ -1,0 +1,330 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font-sans);}
+
+.nav{background:#111827;display:flex;align-items:center;gap:0;overflow-x:auto;scrollbar-width:none;}
+.nav::-webkit-scrollbar{display:none;}
+.nav-logo{color:#fff;font-size:13px;font-weight:500;padding:0 16px;white-space:nowrap;border-right:0.5px solid rgba(255,255,255,0.1);}
+.nav-btn{background:none;border:none;color:rgba(255,255,255,0.55);font-size:13px;padding:12px 16px;cursor:pointer;white-space:nowrap;transition:color 0.15s,background 0.15s;font-family:var(--font-sans);}
+.nav-btn:hover{color:#fff;background:rgba(255,255,255,0.07);}
+.nav-btn.active{color:#fff;border-bottom:2px solid #c8102e;}
+
+.hero{background:#111827;padding:2.5rem 1.5rem 2rem;color:#fff;}
+.hero-inner{max-width:780px;margin:0 auto;display:flex;gap:1.5rem;align-items:flex-start;flex-wrap:wrap;}
+.hero-img{width:140px;height:175px;border-radius:8px;object-fit:cover;border:2px solid rgba(255,255,255,0.15);flex-shrink:0;background:#1f2937;}
+.hero-img img{width:100%;height:100%;object-fit:cover;border-radius:6px;}
+.badge{display:inline-block;background:#c8102e;color:#fff;font-size:10px;font-weight:500;padding:2px 9px;border-radius:3px;letter-spacing:.06em;margin-bottom:.6rem;}
+.hero h1{font-size:1.9rem;font-weight:500;color:#fff;margin-bottom:.3rem;line-height:1.2;}
+.hero-sub{font-size:.9rem;color:rgba(255,255,255,.55);margin-bottom:1rem;}
+.hero-quote{font-family:var(--font-serif);font-style:italic;font-size:.95rem;color:rgba(255,255,255,.75);line-height:1.65;padding-left:1rem;border-left:2px solid #c8102e;}
+.hero-meta{display:flex;gap:1.5rem;margin-top:1.25rem;padding-top:1.25rem;border-top:.5px solid rgba(255,255,255,.1);flex-wrap:wrap;}
+.meta-item{font-size:12px;color:rgba(255,255,255,.45);}
+.meta-item strong{color:rgba(255,255,255,.8);font-weight:500;}
+
+.page{display:none;max-width:780px;margin:0 auto;padding:1.75rem 1.5rem;}
+.page.active{display:block;}
+
+.section-label{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--color-text-secondary);font-weight:500;margin-bottom:.85rem;}
+.card{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1rem;}
+.prose{font-size:14px;color:var(--color-text-primary);line-height:1.75;}
+
+.expand-btn{background:none;border:none;cursor:pointer;font-size:13px;color:#185FA5;font-family:var(--font-sans);padding:0;margin-top:.6rem;display:flex;align-items:center;gap:4px;}
+.expand-btn:hover{color:#0C447C;}
+.expand-panel{display:none;margin-top:.85rem;padding-top:.85rem;border-top:.5px solid var(--color-border-tertiary);font-size:13px;color:var(--color-text-secondary);line-height:1.7;}
+.expand-panel.open{display:block;}
+
+.timeline-wrap{padding-left:1.4rem;position:relative;}
+.timeline-wrap::before{content:'';position:absolute;left:5px;top:8px;bottom:8px;width:1.5px;background:var(--color-border-tertiary);}
+.tl-item{position:relative;margin-bottom:1.1rem;cursor:pointer;}
+.tl-dot{position:absolute;left:-1.4rem;top:4px;width:12px;height:12px;border-radius:50%;border:2px solid var(--color-background-primary);}
+.tl-year{font-size:11px;color:var(--color-text-secondary);margin-bottom:2px;}
+.tl-title{font-size:14px;font-weight:500;color:var(--color-text-primary);}
+.tl-detail{display:none;font-size:13px;color:var(--color-text-secondary);margin-top:5px;line-height:1.65;}
+.tl-detail.open{display:block;}
+.tl-hint{font-size:11px;color:#185FA5;margin-top:3px;}
+
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:.85rem;}
+.tag{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500;cursor:pointer;transition:opacity .15s;}
+.tag:hover{opacity:.75;}
+.tag-blue{background:#E6F1FB;color:#0C447C;}
+.tag-teal{background:#E1F5EE;color:#085041;}
+.tag-red{background:#FCEBEB;color:#791F1F;}
+
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:1rem;}
+.stat-box{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.9rem 1rem;}
+.stat-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--color-text-secondary);margin-bottom:3px;}
+.stat-val{font-size:14px;font-weight:500;color:var(--color-text-primary);}
+
+.link-card{display:flex;align-items:center;gap:.75rem;background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:.85rem 1rem;margin-bottom:.5rem;text-decoration:none;cursor:pointer;transition:background .15s;}
+.link-card:hover{background:var(--color-background-secondary);}
+.link-icon{width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.link-title{font-size:13px;font-weight:500;color:var(--color-text-primary);}
+.link-sub{font-size:11px;color:var(--color-text-secondary);}
+.link-arrow{margin-left:auto;color:var(--color-text-secondary);font-size:13px;}
+
+.alert{background:#FCEBEB;border-left:3px solid #c8102e;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;border:.5px solid #F7C1C1;padding:1rem 1.25rem;margin-bottom:1rem;}
+.alert p{font-size:14px;color:#501313;line-height:1.7;}
+
+.tribute{text-align:center;padding:1.75rem 1.5rem;background:var(--color-background-secondary);border-radius:var(--border-radius-lg);margin-bottom:1rem;}
+.tribute blockquote{font-family:var(--font-serif);font-style:italic;font-size:1rem;color:var(--color-text-secondary);line-height:1.7;margin-bottom:.75rem;}
+.tribute cite{font-size:12px;color:var(--color-text-secondary);font-style:normal;}
+
+footer{background:#111827;color:rgba(255,255,255,.4);font-size:11px;text-align:center;padding:1.25rem;}
+</style>
+
+<nav class="nav">
+  <span class="nav-logo">Ghislaine Dupont</span>
+  <button class="nav-btn active" onclick="showPage('biographie')">Biographie</button>
+  <button class="nav-btn" onclick="showPage('assassinat')">Assassinat</button>
+  <button class="nav-btn" onclick="showPage('rfi')">RFI & Afrique</button>
+  <button class="nav-btn" onclick="showPage('hommages')">Hommages</button>
+  <button class="nav-btn" onclick="showPage('sources')">Sources</button>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-img">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Ghislaine_Dupont.jpg/400px-Ghislaine_Dupont.jpg" alt="Ghislaine Dupont" onerror="this.style.display='none'">
+    </div>
+    <div>
+      <div class="badge">RFI — Radio France Internationale</div>
+      <h1>Ghislaine Dupont</h1>
+      <p class="hero-sub">Grande reporter · Spécialiste de l'Afrique</p>
+      <p class="hero-quote">"Elle portait la voix des sans-voix, depuis les zones oubliées du monde."</p>
+      <div class="hero-meta">
+        <div class="meta-item"><strong>Nationalité</strong> — Française</div>
+        <div class="meta-item"><strong>Assassinée le</strong> — 2 novembre 2013</div>
+        <div class="meta-item"><strong>Lieu</strong> — Kidal, Mali</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="page-biographie" class="page active">
+  <p class="section-label">Qui était-elle ?</p>
+  <div class="card">
+    <p class="prose">Ghislaine Dupont était une journaliste française expérimentée, grande reporter pour Radio France Internationale (RFI). Elle a consacré une grande partie de sa carrière à couvrir le continent africain : ses conflits, ses crises politiques, et ses réalités sociales.</p>
+    <button class="expand-btn" onclick="toggle('bio-more')">En savoir plus <span id="arrow-bio-more">▾</span></button>
+    <div class="expand-panel" id="bio-more">
+      <p>Très respectée dans le milieu du journalisme de terrain, Ghislaine Dupont était connue pour son courage, sa rigueur et sa capacité à rendre accessibles des situations complexes. Sa voix était familière pour des millions d'auditeurs de RFI en Afrique et dans le monde.</p>
+      <p style="margin-top:.6rem;">Elle faisait partie de ces journalistes qui choisissent de se rendre là où les autres ne vont pas, pour témoigner de l'histoire en train de se faire.</p>
+    </div>
+  </div>
+
+  <p class="section-label" style="margin-top:1.5rem;">Parcours — cliquer sur chaque étape</p>
+  <div class="card">
+    <div class="timeline-wrap">
+      <div class="tl-item" onclick="toggleTl('tl1')">
+        <div class="tl-dot" style="background:#1D9E75;"></div>
+        <p class="tl-year">Années 1990</p>
+        <p class="tl-title">Débuts à RFI</p>
+        <p class="tl-hint">Cliquer pour les détails</p>
+        <div class="tl-detail" id="tl1">Elle intègre Radio France Internationale et se spécialise progressivement dans la couverture de l'Afrique subsaharienne. Elle développe une expertise rare sur les dynamiques politiques et sécuritaires du continent.</div>
+      </div>
+      <div class="tl-item" onclick="toggleTl('tl2')">
+        <div class="tl-dot" style="background:#378ADD;"></div>
+        <p class="tl-year">2000 – 2013</p>
+        <p class="tl-title">Grande reporter reconnue</p>
+        <p class="tl-hint">Cliquer pour les détails</p>
+        <div class="tl-detail" id="tl2">Elle couvre des crises majeures : guerres, coups d'État, élections disputées, mouvements jihadistes. Elle est régulièrement envoyée dans des zones dangereuses comme le Sahel, la Côte d'Ivoire, la République Démocratique du Congo.</div>
+      </div>
+      <div class="tl-item" onclick="toggleTl('tl3')">
+        <div class="tl-dot" style="background:#EF9F27;"></div>
+        <p class="tl-year">2013 — Nord-Mali</p>
+        <p class="tl-title">Reportage à Kidal</p>
+        <p class="tl-hint">Cliquer pour les détails</p>
+        <div class="tl-detail" id="tl3">Dans le contexte de l'intervention française Serval au Mali, elle se rend à Kidal pour interviewer des responsables du Mouvement National de Libération de l'Azawad (MNLA). C'est dans ce cadre qu'elle sera enlevée.</div>
+      </div>
+      <div class="tl-item" onclick="toggleTl('tl4')">
+        <div class="tl-dot" style="background:#c8102e;"></div>
+        <p class="tl-year">2 novembre 2013</p>
+        <p class="tl-title">Assassinat à Kidal</p>
+        <p class="tl-hint">Cliquer pour les détails</p>
+        <div class="tl-detail" id="tl4">Après l'interview, Ghislaine Dupont et son collègue Claude Verlon sont enlevés de force. Leurs corps sont retrouvés à plusieurs kilomètres de Kidal, criblés de balles. L'attentat est attribué à un groupe lié à Al-Qaïda au Maghreb islamique (AQMI).</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="section-label" style="margin-top:1.5rem;">Domaines couverts</p>
+  <div class="tags">
+    <span class="tag tag-blue" onclick="sendPrompt('Quels conflits africains Ghislaine Dupont a-t-elle couverts ?')">Conflits armés ↗</span>
+    <span class="tag tag-blue" onclick="sendPrompt('Quelles crises politiques en Afrique a-t-elle couvertes ?')">Politique africaine ↗</span>
+    <span class="tag tag-teal" onclick="sendPrompt('Parle-moi de la situation au Sahel que Ghislaine Dupont couvrait')">Sahel ↗</span>
+    <span class="tag tag-teal" onclick="sendPrompt('Quel était le contexte au Mali en 2013 ?')">Mali 2013 ↗</span>
+    <span class="tag tag-red" onclick="sendPrompt('Qu\'est-ce que le groupe AQMI ?')">AQMI ↗</span>
+  </div>
+</div>
+
+<div id="page-assassinat" class="page">
+  <div class="grid2">
+    <div class="stat-box"><p class="stat-lbl">Date</p><p class="stat-val">2 novembre 2013</p></div>
+    <div class="stat-box"><p class="stat-lbl">Lieu</p><p class="stat-val">Kidal, Mali</p></div>
+    <div class="stat-box"><p class="stat-lbl">Collègue tué</p><p class="stat-val">Claude Verlon</p></div>
+    <div class="stat-box"><p class="stat-lbl">Responsable présumé</p><p class="stat-val">Groupe lié à AQMI</p></div>
+  </div>
+
+  <p class="section-label">Ce qui s'est passé</p>
+  <div class="alert">
+    <p>Le 2 novembre 2013, après avoir réalisé une interview à Kidal, Ghislaine Dupont et son technicien Claude Verlon sont kidnappés à la sortie de la maison d'un responsable touareg. Quelques heures plus tard, les forces françaises retrouvent leurs corps à quelques kilomètres de la ville.</p>
+  </div>
+
+  <p class="section-label">Questions fréquentes — cliquer pour ouvrir</p>
+
+  <div class="card" style="margin-bottom:.5rem;">
+    <p style="font-size:14px;font-weight:500;color:var(--color-text-primary);cursor:pointer;" onclick="toggle('faq1')">Qui a commandité l'assassinat ? <span style="color:#185FA5;">▾</span></p>
+    <div class="expand-panel" id="faq1">
+      Un groupe affilié à Al-Qaïda au Maghreb islamique (AQMI) est tenu pour responsable. Les enquêtes ont désigné plusieurs individus. Une procédure judiciaire a été ouverte en France mais reste complexe, le nord du Mali étant une zone de non-droit à l'époque.
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:.5rem;">
+    <p style="font-size:14px;font-weight:500;color:var(--color-text-primary);cursor:pointer;" onclick="toggle('faq2')">Pourquoi les ont-ils ciblés ? <span style="color:#185FA5;">▾</span></p>
+    <div class="expand-panel" id="faq2">
+      Les groupes jihadistes ciblent les journalistes étrangers pour plusieurs raisons : visibilité médiatique, message politique, pression sur les gouvernements occidentaux. Ghislaine Dupont et Claude Verlon étaient identifiables comme journalistes français dans une zone très instable.
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:.5rem;">
+    <p style="font-size:14px;font-weight:500;color:var(--color-text-primary);cursor:pointer;" onclick="toggle('faq3')">Qui était Claude Verlon ? <span style="color:#185FA5;">▾</span></p>
+    <div class="expand-panel" id="faq3">
+      Claude Verlon était technicien du son à RFI. Il accompagnait Ghislaine Dupont dans ses reportages sur le terrain. Lui aussi a été assassiné lors du même enlèvement. Les deux ont été honorés ensemble depuis par RFI.
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:.5rem;">
+    <p style="font-size:14px;font-weight:500;color:var(--color-text-primary);cursor:pointer;" onclick="toggle('faq4')">L'enquête a-t-elle abouti ? <span style="color:#185FA5;">▾</span></p>
+    <div class="expand-panel" id="faq4">
+      L'enquête judiciaire française est toujours en cours. Des suspects ont été identifiés, notamment un dénommé Baye Ag Bakabo. La complexité géopolitique du Sahel et l'instabilité de la région ont rendu les poursuites très difficiles.
+    </div>
+  </div>
+
+  <div class="tags" style="margin-top:1rem;">
+    <span class="tag tag-red" onclick="sendPrompt('Qu\'est-ce que AQMI, Al-Qaïda au Maghreb islamique ?')">En savoir plus sur AQMI ↗</span>
+    <span class="tag tag-teal" onclick="sendPrompt('Qu\'était l\'opération Serval au Mali en 2013 ?')">Opération Serval ↗</span>
+    <span class="tag tag-blue" onclick="sendPrompt('Parle-moi de la situation sécuritaire à Kidal en 2013')">Kidal en 2013 ↗</span>
+  </div>
+</div>
+
+<div id="page-rfi" class="page">
+  <p class="section-label">Radio France Internationale</p>
+  <div class="card">
+    <p class="prose">RFI est une radio publique française à vocation mondiale. Elle diffuse en plus de 20 langues et est particulièrement écoutée en Afrique, où elle est considérée comme une référence de l'information indépendante.</p>
+    <button class="expand-btn" onclick="toggle('rfi-more')">Plus sur RFI <span>▾</span></button>
+    <div class="expand-panel" id="rfi-more">
+      RFI fait partie du groupe France Médias Monde (avec France 24 et Monte Carlo Doualiya). Elle emploie de nombreux correspondants permanents et reporters en Afrique, et joue un rôle crucial dans l'information des populations locales.
+    </div>
+  </div>
+
+  <p class="section-label" style="margin-top:1.5rem;">L'Afrique qu'elle couvrait — cliquer pour explorer</p>
+  <div class="card">
+    <div class="tl-item" onclick="toggleTl('z1')" style="margin-bottom:1rem;">
+      <div class="tl-dot" style="background:#1D9E75;position:relative;left:0;top:0;display:inline-block;margin-right:8px;vertical-align:middle;"></div>
+      <span style="font-size:14px;font-weight:500;color:var(--color-text-primary);">Le Sahel</span>
+      <p class="tl-hint">Cliquer pour les détails</p>
+      <div class="tl-detail" id="z1">Zone traversant le Mali, le Niger, le Burkina Faso... Théâtre de crises humanitaires, de coups d'État et de la montée des groupes jihadistes depuis les années 2010.</div>
+    </div>
+    <div class="tl-item" onclick="toggleTl('z2')" style="margin-bottom:1rem;">
+      <div class="tl-dot" style="background:#378ADD;position:relative;left:0;top:0;display:inline-block;margin-right:8px;vertical-align:middle;"></div>
+      <span style="font-size:14px;font-weight:500;color:var(--color-text-primary);">L'Afrique de l'Ouest</span>
+      <p class="tl-hint">Cliquer pour les détails</p>
+      <div class="tl-detail" id="z2">Côte d'Ivoire, Sénégal, Ghana, Nigeria... Elle a couvert des élections, des tensions ethniques, des crises économiques et des mouvements sociaux dans toute la région.</div>
+    </div>
+    <div class="tl-item" onclick="toggleTl('z3')">
+      <div class="tl-dot" style="background:#D85A30;position:relative;left:0;top:0;display:inline-block;margin-right:8px;vertical-align:middle;"></div>
+      <span style="font-size:14px;font-weight:500;color:var(--color-text-primary);">L'Afrique centrale</span>
+      <p class="tl-hint">Cliquer pour les détails</p>
+      <div class="tl-detail" id="z3">République Démocratique du Congo, Centrafrique... des zones de conflits chroniques, de crise humanitaire et de violence politique que peu de journalistes osaient couvrir de l'intérieur.</div>
+    </div>
+  </div>
+
+  <div class="tags" style="margin-top:.5rem;">
+    <span class="tag tag-teal" onclick="sendPrompt('Quel est le rôle de RFI en Afrique ?')">Rôle de RFI ↗</span>
+    <span class="tag tag-blue" onclick="sendPrompt('Quelle est la situation au Mali depuis 2013 ?')">Mali aujourd\'hui ↗</span>
+    <span class="tag tag-red" onclick="sendPrompt('Quels journalistes ont été tués dans des zones de conflit en Afrique ?')">Journalistes tués ↗</span>
+  </div>
+</div>
+
+<div id="page-hommages" class="page">
+  <div class="tribute">
+    <blockquote>"Ghislaine et Claude sont morts parce qu'ils faisaient leur métier avec courage, dans les endroits où peu osaient aller."</blockquote>
+    <cite>— Direction de RFI, novembre 2013</cite>
+  </div>
+
+  <p class="section-label">Mémoire et actions</p>
+
+  <div class="card" style="margin-bottom:.5rem;">
+    <p style="font-size:14px;font-weight:500;color:var(--color-text-primary);cursor:pointer;" onclick="toggle('hom1')">Bourse Ghislaine Dupont & Claude Verlon <span style="color:#185FA5;">▾</span></p>
+    <div class="expand-panel" id="hom1">
+      RFI a créé une bourse annuelle portant leurs noms, destinée à soutenir de jeunes journalistes africains dans leur formation. Cette bourse est remise chaque année et représente un hommage concret à leur travail et leur engagement.
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:.5rem;">
+    <p style="font-size:14px;font-weight:500;color:var(--color-text-primary);cursor:pointer;" onclick="toggle('hom2')">Journée mondiale contre l'impunité <span style="color:#185FA5;">▾</span></p>
+    <div class="expand-panel" id="hom2">
+      Le 2 novembre est devenu la Journée internationale pour mettre fin à l'impunité des crimes contre les journalistes, proclamée par l'ONU. Cette date a été choisie en mémoire de Ghislaine Dupont et Claude Verlon.
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:.5rem;">
+    <p style="font-size:14px;font-weight:500;color:var(--color-text-primary);cursor:pointer;" onclick="toggle('hom3')">Plaque commémorative à RFI <span style="color:#185FA5;">▾</span></p>
+    <div class="expand-panel" id="hom3">
+      Une plaque commémorative a été inaugurée au siège de RFI à Issy-les-Moulineaux en leur honneur. Des cérémonies d'hommage sont organisées chaque année le 2 novembre.
+    </div>
+  </div>
+
+  <div class="tags" style="margin-top:1rem;">
+    <span class="tag tag-blue" onclick="sendPrompt('Parle-moi de la Journée mondiale contre l\'impunité des crimes contre les journalistes')">Journée ONU ↗</span>
+    <span class="tag tag-teal" onclick="sendPrompt('Combien de journalistes sont tués chaque année dans le monde ?')">Journalistes tués / an ↗</span>
+    <span class="tag tag-red" onclick="sendPrompt('Où en est l\'enquête sur l\'assassinat de Ghislaine Dupont ?')">État de l\'enquête ↗</span>
+  </div>
+</div>
+
+<div id="page-sources" class="page">
+  <p class="section-label">Sources & liens officiels</p>
+
+  <a class="link-card" href="https://www.rfi.fr" target="_blank">
+    <div class="link-icon" style="background:#FCEBEB;">📻</div>
+    <div><p class="link-title">Site officiel RFI</p><p class="link-sub">rfi.fr — radio d'information internationale</p></div>
+    <span class="link-arrow">→</span>
+  </a>
+  <a class="link-card" href="https://fr.wikipedia.org/wiki/Ghislaine_Dupont" target="_blank">
+    <div class="link-icon" style="background:#E6F1FB;">W</div>
+    <div><p class="link-title">Wikipedia — Ghislaine Dupont</p><p class="link-sub">Biographie détaillée</p></div>
+    <span class="link-arrow">→</span>
+  </a>
+  <a class="link-card" href="https://rsf.org" target="_blank">
+    <div class="link-icon" style="background:#FAEEDA;">🗞</div>
+    <div><p class="link-title">Reporters sans frontières (RSF)</p><p class="link-sub">rsf.org — défense des journalistes</p></div>
+    <span class="link-arrow">→</span>
+  </a>
+  <a class="link-card" href="https://fr.wikipedia.org/wiki/Claude_Verlon" target="_blank">
+    <div class="link-icon" style="background:#E1F5EE;">🎙</div>
+    <div><p class="link-title">Wikipedia — Claude Verlon</p><p class="link-sub">Son collègue également assassiné</p></div>
+    <span class="link-arrow">→</span>
+  </a>
+
+  <p class="section-label" style="margin-top:1.5rem;">Questions à explorer</p>
+  <div class="tags">
+    <span class="tag tag-blue" onclick="sendPrompt('Quel est le bilan des journalistes tués en zones de conflit depuis 2010 ?')">Bilan global ↗</span>
+    <span class="tag tag-teal" onclick="sendPrompt('Qu\'est-ce que Reporters sans frontières ?')">RSF ↗</span>
+    <span class="tag tag-red" onclick="sendPrompt('Comment protège-t-on les journalistes en zone de guerre ?')">Protection journalistes ↗</span>
+    <span class="tag tag-blue" onclick="sendPrompt('Quelle est la liberté de la presse au Mali aujourd\'hui ?')">Presse au Mali ↗</span>
+  </div>
+</div>
+
+<footer>Site mémoriel · Ghislaine Dupont · RFI · 1962–2013</footer>
+
+<script>
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+function toggle(id){
+  const el=document.getElementById(id);
+  el.classList.toggle('open');
+  const arrow=document.getElementById('arrow-'+id);
+  if(arrow) arrow.textContent=el.classList.contains('open')?'▴':'▾';
+}
+function toggleTl(id){
+  document.getElementById(id).classList.toggle('open');
+}
+</script>
